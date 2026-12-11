@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Torn Local Time + TCT
 // @namespace    dirtyninja.torn.local-tct-clock
-// @version      1.0.1
+// @version      1.0.2
 // @author       Dirtyninja [2837425]
 // @updateURL    https://raw.githubusercontent.com/jcarroll122009-dev/Torn-scitps-by-DirtyNinja/main/local-time/torn-local-tct-clock.user.js
 // @downloadURL  https://raw.githubusercontent.com/jcarroll122009-dev/Torn-scitps-by-DirtyNinja/main/local-time/torn-local-tct-clock.user.js
@@ -58,7 +58,9 @@
   function update() {
     // Re-read the device zone so timezone and daylight-saving changes are reflected.
     const now = new Date();
-    local.textContent = new Intl.DateTimeFormat(undefined, options).format(now);
+    local.textContent = new Intl.DateTimeFormat('en-US', {
+      hour:'numeric', minute:'2-digit', hour12:true
+    }).format(now).replace(/[\u00a0\u202f]/g, ' ');
     local.dateTime = now.toISOString();
     local.title = now.toLocaleString(undefined, { timeZoneName:'short' });
     tct.textContent = tctFormat.format(now);
